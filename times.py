@@ -1,0 +1,22 @@
+times = [
+    "Athletico-PR",
+    "Atlético-MG",
+    "Bahia",
+    "Botafogo",
+    "Bragantino",
+    "Remo",
+    "Corinthians",
+    "Cruzeiro",
+    "Flamengo",
+    "Fluminense",
+    "Chapecoense",
+    "Grêmio",
+    "Internacional",
+    "Mirassol",
+    "Palmeiras",
+    "Santos",
+    "São Paulo",
+    "Coritiba",
+    "Vasco",
+    "Vitória"
+]

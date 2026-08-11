@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BrazFut - Simulador do Brasileirão</title>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}"
+>
+```
+
+</head>
+
+<body>
+
+<!-- ========================= -->
+
+<!-- CABEÇALHO -->
+
+<!-- ========================= -->
+
+<header class="cabecalho">
+
+```
+<div class="logo-area">
+
+    <img
+        src="{{ url_for('static', filename='img/brasileirao.png') }}"
+        alt="Logo Brasileirão Série A"
+        class="logo-brasileirao"
+    >
+
+    <div class="titulo">
+
+        <h1>Simulador do Brasileirão Série A</h1>
+
+        <p>BrazFut</p>
+
+    </div>
+
+</div>
+```
+
+</header>
+
+<!-- ========================= -->
+
+<!-- CONTEÚDO -->
+
+<!-- ========================= -->
+
+<div class="container">
+
+```
+<!-- ========================= -->
+<!-- TABELA -->
+<!-- ========================= -->
+
+<div class="tabela-area">
+
+
+    <h2 class="titulo-secao">
+        Classificação
+    </h2>
+
+
+    <table id="tabela-classificacao">
+
+
+        <thead>
+
+            <tr>
+
+                <th>Pos</th>
+                <th>Time</th>
+                <th>P</th>
+                <th>J</th>
+                <th>V</th>
+                <th>E</th>
+                <th>D</th>
+                <th>GP</th>
+                <th>GC</th>
+                <th>SG</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody id="corpo-tabela">
+
+
+            {% for time, dados in classificacao %}
+
+
+            <tr
+                id="{{ time }}"
+
+                class="
+
+                {% if loop.index <= 4 %}
+
+                    libertadores
+
+                {% elif loop.index == 5 %}
+
+                    pre-libertadores
+
+                {% elif loop.index >= 6 and loop.index <= 11 %}
+
+                    sulamericana
+
+                {% elif loop.index >= 17 %}
+
+                    rebaixamento
+
+                {% endif %}
+
+                "
+            >
+
+
+                <td class="posicao">
+
+                    {{ loop.index }}
+
+                </td>
+
+
+                <td class="nome">
+
+                    <img
+                        class="escudo"
+                        src="{{ escudos[time] }}"
+                        alt="{{ time }}"
+                    >
+
+                    <span>
+                        {{ time }}
+                    </span>
+
+                </td>
+
+
+                <td class="pontos">
+                    {{ dados.pontos }}
+                </td>
+
+
+                <td class="jogos">
+                    {{ dados.jogos }}
+                </td>
+
+
+                <td class="vitorias">
+                    {{ dados.vitorias }}
+                </td>
+
+
+                <td class="empates">
+                    {{ dados.empates }}
+                </td>
+
+
+                <td class="derrotas">
+                    {{ dados.derrotas }}
+                </td>
+
+
+                <td class="gols-pro">
+                    {{ dados.gols_pro }}
+                </td>
+
+
+                <td class="gols-contra">
+                    {{ dados.gols_contra }}
+                </td>
+
+
+                <td class="saldo">
+                    {{ dados.saldo }}
+                </td>
+
+
+            </tr>
+
+
+            {% endfor %}
+
+
+        </tbody>
+
+
+    </table>
+
+
+
+    <!-- ========================= -->
+    <!-- LEGENDA -->
+    <!-- ========================= -->
+
+    <div class="legenda">
+
+
+        <h3>Legenda</h3>
+
+
+        <div class="item-legenda">
+
+            <span class="cor libertadores"></span>
+
+            Libertadores
+
+        </div>
+
+
+        <div class="item-legenda">
+
+            <span class="cor pre-libertadores"></span>
+
+            Pré-Libertadores
+
+        </div>
+
+
+        <div class="item-legenda">
+
+            <span class="cor sulamericana"></span>
+
+            Sul-Americana
+
+        </div>
+
+
+        <div class="item-legenda">
+
+            <span class="cor rebaixamento"></span>
+
+            Rebaixamento
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ========================= -->
+<!-- JOGOS -->
+<!-- ========================= -->
+
+<div class="jogos-area">
+
+
+    <!-- CONTROLE DA RODADA -->
+
+    <div class="controle-rodada">
+
+
+        <h2>
+            Rodada {{ rodada }}
+        </h2>
+
+
+        <div class="botoes-rodada">
+
+
+            <a href="/voltar">
+                ← Anterior
+            </a>
+
+
+            <a href="/proxima">
+                Próxima →
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- LISTA DE JOGOS -->
+
+    {% for jogo in jogos %}
+
+
+    <div
+        class="jogo"
+
+        data-casa="{{ jogo.casa }}"
+
+        data-fora="{{ jogo.fora }}"
+    >
+
+
+        <!-- TIME DA CASA -->
+
+        <div class="time-casa">
+
+
+            <span>
+                {{ jogo.casa }}
+            </span>
+
+
+            <img
+                class="escudo-jogo"
+
+                src="{{ escudos[jogo.casa] }}"
+
+                alt="{{ jogo.casa }}"
+            >
+
+
+        </div>
+
+
+
+        <!-- PLACAR -->
+
+        <div class="placar">
+
+
+            <input
+                type="number"
+
+                min="0"
+
+                class="gol-casa"
+            >
+
+
+            <span>
+                x
+            </span>
+
+
+            <input
+                type="number"
+
+                min="0"
+
+                class="gol-fora"
+            >
+
+
+        </div>
+
+
+
+        <!-- TIME FORA -->
+
+        <div class="time-fora">
+
+
+            <img
+                class="escudo-jogo"
+
+                src="{{ escudos[jogo.fora] }}"
+
+                alt="{{ jogo.fora }}"
+            >
+
+
+            <span>
+                {{ jogo.fora }}
+            </span>
+
+
+        </div>
+
+
+    </div>
+
+
+    {% endfor %}
+
+
+</div>
+```
+
+</div>
+
+<!-- ========================= -->
+
+<!-- DADOS DOS ESCUDOS PARA O JS -->
+
+<!-- ========================= -->
+
+<script>
+
+    const escudos = {{ escudos | tojson }};
+
+</script>
+
+<!-- ========================= -->
+
+<!-- JAVASCRIPT -->
+
+<!-- ========================= -->
+
+<script
+    src="{{ url_for('static', filename='js/script.js') }}"
+></script>
+
+</body>
+
+</html>
