@@ -1,12 +1,11 @@
 from times import times
 
-tabela = {}
-
-resultados = {}
+tabela_simulada = {}
+resultados_simulados = {}
 
 for time in times:
 
-    tabela[time] = {
+    tabela_simulada[time] = {
         "pontos": 0,
         "jogos": 0,
         "vitorias": 0,

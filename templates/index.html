@@ -1,404 +1,714 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 
 <head>
 
-```
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>BrazFut - Simulador do Brasileirão</title>
+    <title>BrazFut - Portal de futebol</title>
 
-<link
-    rel="stylesheet"
-    href="{{ url_for('static', filename='css/style.css') }}"
->
-```
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
 
 </head>
 
+
 <body>
 
+
 <!-- ========================= -->
-
 <!-- CABEÇALHO -->
-
 <!-- ========================= -->
 
 <header class="cabecalho">
 
-```
-<div class="logo-area">
+    <div class="logo-area">
 
-    <img
-        src="{{ url_for('static', filename='img/brasileirao.png') }}"
-        alt="Logo Brasileirão Série A"
-        class="logo-brasileirao"
-    >
+        <img
+            src="{{ url_for('static', filename='img/Brasileiro Série A 3D.png') }}"
+            alt="Logo Brasileirão Série A"
+            class="logo-brasileirao"
+        >
 
-    <div class="titulo">
-
-        <h1>Simulador do Brasileirão Série A</h1>
-
-        <p>BrazFut</p>
+        <div class="titulo">
+    <h1>BrazFut</h1>
+    <p>Portal de futebol</p>
+</div>
 
     </div>
 
-</div>
-```
-
 </header>
 
+
 <!-- ========================= -->
-
 <!-- CONTEÚDO -->
-
 <!-- ========================= -->
 
 <div class="container">
 
-```
-<!-- ========================= -->
-<!-- TABELA -->
-<!-- ========================= -->
-
-<div class="tabela-area">
-
-
-    <h2 class="titulo-secao">
-        Classificação
-    </h2>
-
-
-    <table id="tabela-classificacao">
-
-
-        <thead>
-
-            <tr>
-
-                <th>Pos</th>
-                <th>Time</th>
-                <th>P</th>
-                <th>J</th>
-                <th>V</th>
-                <th>E</th>
-                <th>D</th>
-                <th>GP</th>
-                <th>GC</th>
-                <th>SG</th>
-
-            </tr>
-
-        </thead>
-
-
-        <tbody id="corpo-tabela">
-
-
-            {% for time, dados in classificacao %}
-
-
-            <tr
-                id="{{ time }}"
-
-                class="
-
-                {% if loop.index <= 4 %}
-
-                    libertadores
-
-                {% elif loop.index == 5 %}
-
-                    pre-libertadores
-
-                {% elif loop.index >= 6 and loop.index <= 11 %}
-
-                    sulamericana
-
-                {% elif loop.index >= 17 %}
-
-                    rebaixamento
-
-                {% endif %}
-
-                "
-            >
-
-
-                <td class="posicao">
-
-                    {{ loop.index }}
-
-                </td>
-
-
-                <td class="nome">
-
-                    <img
-                        class="escudo"
-                        src="{{ escudos[time] }}"
-                        alt="{{ time }}"
-                    >
-
-                    <span>
-                        {{ time }}
-                    </span>
-
-                </td>
-
-
-                <td class="pontos">
-                    {{ dados.pontos }}
-                </td>
-
-
-                <td class="jogos">
-                    {{ dados.jogos }}
-                </td>
-
-
-                <td class="vitorias">
-                    {{ dados.vitorias }}
-                </td>
-
-
-                <td class="empates">
-                    {{ dados.empates }}
-                </td>
-
-
-                <td class="derrotas">
-                    {{ dados.derrotas }}
-                </td>
-
-
-                <td class="gols-pro">
-                    {{ dados.gols_pro }}
-                </td>
-
-
-                <td class="gols-contra">
-                    {{ dados.gols_contra }}
-                </td>
-
-
-                <td class="saldo">
-                    {{ dados.saldo }}
-                </td>
-
-
-            </tr>
-
-
-            {% endfor %}
-
-
-        </tbody>
-
-
-    </table>
-
-
 
     <!-- ========================= -->
-    <!-- LEGENDA -->
+    <!-- TABELA -->
     <!-- ========================= -->
 
-    <div class="legenda">
+    <div class="tabela-area">
 
 
-        <h3>Legenda</h3>
+        <!-- ========================= -->
+        <!-- OPÇÕES DA TABELA -->
+        <!-- ========================= -->
+
+        <div class="opcoes-tabela">
+
+    <button
+        class="opcao-tabela ativa"
+        data-tabela="classificacao"
+    >
+        <span class="icone-opcao">▤</span>
+
+        <span class="texto-opcao">
+            <strong>Classificação</strong>
+            <small>Tabela atual</small>
+        </span>
+
+    </button>
 
 
-        <div class="item-legenda">
+    <button
+        class="opcao-tabela"
+        data-tabela="simulador"
+    >
+        <span class="icone-opcao">⚽</span>
 
-            <span class="cor libertadores"></span>
+        <span class="texto-opcao">
+            <strong>Simulador</strong>
+            <small>Crie seus cenários</small>
+        </span>
 
-            Libertadores
-
-        </div>
-
-
-        <div class="item-legenda">
-
-            <span class="cor pre-libertadores"></span>
-
-            Pré-Libertadores
-
-        </div>
+    </button>
 
 
-        <div class="item-legenda">
+    <button
+        class="opcao-tabela"
+        data-tabela="artilharia"
+    >
+        <span class="icone-opcao">⚽</span>
 
-            <span class="cor sulamericana"></span>
+        <span class="texto-opcao">
+            <strong>Artilharia</strong>
+            <small>Maiores goleadores</small>
+        </span>
 
-            Sul-Americana
-
-        </div>
-
-
-        <div class="item-legenda">
-
-            <span class="cor rebaixamento"></span>
-
-            Rebaixamento
-
-        </div>
-
-
-    </div>
-
+    </button>
 
 </div>
 
 
+        <!-- ========================= -->
+        <!-- CLASSIFICAÇÃO REAL -->
+        <!-- ========================= -->
 
-<!-- ========================= -->
-<!-- JOGOS -->
-<!-- ========================= -->
+        <div id="conteudo-classificacao">
 
-<div class="jogos-area">
-
-
-    <!-- CONTROLE DA RODADA -->
-
-    <div class="controle-rodada">
+            <table id="tabela-classificacao">
 
 
-        <h2>
-            Rodada {{ rodada }}
-        </h2>
+                <!-- CABEÇALHO DA TABELA -->
+
+                <thead>
+
+                    <tr>
+
+                        <th>Pos</th>
+
+                        <th>Time</th>
+
+                        <th>P</th>
+
+                        <th>J</th>
+
+                        <th>V</th>
+
+                        <th>E</th>
+
+                        <th>D</th>
+
+                        <th>GP</th>
+
+                        <th>GC</th>
+
+                        <th>SG</th>
+
+                    </tr>
+
+                </thead>
 
 
-        <div class="botoes-rodada">
+                <!-- CORPO DA TABELA -->
+
+                <tbody id="corpo-tabela">
 
 
-            <a href="/voltar">
-                ← Anterior
-            </a>
+                    {% for time, dados in classificacao %}
 
 
-            <a href="/proxima">
-                Próxima →
-            </a>
+                    <tr
+                        id="{{ time }}"
 
+
+                class="
+        {% if loop.index <= 5 %}
+           libertadores
+
+      {% elif loop.index >= 6 and loop.index <= 7 %}
+           pre-libertadores
+
+       {% elif loop.index >= 8 and loop.index <= 13 %}
+           sulamericana
+
+       {% elif loop.index == 16 and time == 'Grêmio' %}
+           libertadores
+
+       {% elif loop.index >= 17 %}
+            rebaixamento
+          {% endif %}
+         "
+
+                        <!-- POSIÇÃO -->
+
+                        <td class="posicao">
+                            {{ loop.index }}
+                        </td>
+
+
+                        <!-- TIME -->
+
+                        <td class="nome-time">
+
+                            <img
+                                class="escudo"
+                                src="{{ escudos[time] }}"
+                                alt="{{ time }}"
+                            >
+
+                            <span>
+                                {{ time }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- PONTOS -->
+
+                        <td class="pontos">
+                            {{ dados.pontos }}
+                        </td>
+
+
+                        <!-- JOGOS -->
+
+                        <td class="jogos">
+                            {{ dados.jogos }}
+                        </td>
+
+
+                        <!-- VITÓRIAS -->
+
+                        <td class="vitorias">
+                            {{ dados.vitorias }}
+                        </td>
+
+
+                        <!-- EMPATES -->
+
+                        <td class="empates">
+                            {{ dados.empates }}
+                        </td>
+
+
+                        <!-- DERROTAS -->
+
+                        <td class="derrotas">
+                            {{ dados.derrotas }}
+                        </td>
+
+
+                        <!-- GOLS PRÓ -->
+
+                        <td class="gols-pro">
+                            {{ dados.gols_pro }}
+                        </td>
+
+
+                        <!-- GOLS CONTRA -->
+
+                        <td class="gols-contra">
+                            {{ dados.gols_contra }}
+                        </td>
+
+
+                        <!-- SALDO -->
+
+                        <td class="saldo">
+                            {{ dados.saldo }}
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
 
         </div>
 
 
-    </div>
+        <!-- ========================= -->
+        <!-- SIMULADOR -->
+        <!-- ========================= -->
+
+        <div id="conteudo-simulador">
 
 
-
-    <!-- LISTA DE JOGOS -->
-
-    {% for jogo in jogos %}
+            <div class="tabela-simulador">
 
 
-    <div
-        class="jogo"
+                <table id="tabela-simulacao">
 
-        data-casa="{{ jogo.casa }}"
 
-        data-fora="{{ jogo.fora }}"
+                    <thead>
+
+                        <tr>
+
+                            <th>Pos</th>
+
+                            <th>Time</th>
+
+                            <th>P</th>
+
+                            <th>J</th>
+
+                            <th>V</th>
+
+                            <th>E</th>
+
+                            <th>D</th>
+
+                            <th>GP</th>
+
+                            <th>GC</th>
+
+                            <th>SG</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="corpo-tabela-simulacao">
+
+    {% for time, dados in classificacao %}
+
+    <tr
+        id="simulacao-{{ time }}"
+        class="
+            {% if loop.index <= 4 %}
+                libertadores
+            {% elif loop.index == 5 %}
+                pre-libertadores
+            {% elif loop.index >= 6 and loop.index <= 11 %}
+                sulamericana
+            {% elif loop.index >= 17 %}
+                rebaixamento
+            {% endif %}
+        "
     >
 
+        <td class="posicao">
+            {{ loop.index }}
+        </td>
 
-        <!-- TIME DA CASA -->
-
-        <div class="time-casa">
-
-
-            <span>
-                {{ jogo.casa }}
-            </span>
-
+        <td class="nome-time">
 
             <img
-                class="escudo-jogo"
-
-                src="{{ escudos[jogo.casa] }}"
-
-                alt="{{ jogo.casa }}"
+                class="escudo"
+                src="{{ escudos[time] }}"
+                alt="{{ time }}"
             >
-
-
-        </div>
-
-
-
-        <!-- PLACAR -->
-
-        <div class="placar">
-
-
-            <input
-                type="number"
-
-                min="0"
-
-                class="gol-casa"
-            >
-
 
             <span>
-                x
+                {{ time }}
             </span>
 
+        </td>
 
-            <input
-                type="number"
+        <td class="pontos">
+            {{ dados.pontos }}
+        </td>
 
-                min="0"
+        <td class="jogos">
+            {{ dados.jogos }}
+        </td>
 
-                class="gol-fora"
-            >
+        <td class="vitorias">
+            {{ dados.vitorias }}
+        </td>
 
+        <td class="empates">
+            {{ dados.empates }}
+        </td>
 
-        </div>
+        <td class="derrotas">
+            {{ dados.derrotas }}
+        </td>
 
+        <td class="gols-pro">
+            {{ dados.gols_pro }}
+        </td>
 
+        <td class="gols-contra">
+            {{ dados.gols_contra }}
+        </td>
 
-        <!-- TIME FORA -->
+        <td class="saldo">
+            {{ dados.saldo }}
+        </td>
 
-        <div class="time-fora">
-
-
-            <img
-                class="escudo-jogo"
-
-                src="{{ escudos[jogo.fora] }}"
-
-                alt="{{ jogo.fora }}"
-            >
-
-
-            <span>
-                {{ jogo.fora }}
-            </span>
-
-
-        </div>
-
-
-    </div>
-
+    </tr>
 
     {% endfor %}
 
+</tbody>
 
-</div>
-```
 
-</div>
+                </table>
+
+            </div>
+
+
+        </div>
+
 
 <!-- ========================= -->
+<!-- LEGENDA DE CLASSIFICAÇÃO -->
+<!-- ========================= -->
 
-<!-- DADOS DOS ESCUDOS PARA O JS -->
+<div class="legenda" id="legenda-classificacao">
 
+    <h3>Legenda de classificação</h3>
+
+    <div class="item-legenda">
+        <span class="cor libertadores"></span>
+        Libertadores — Fase de grupos
+    </div>
+
+    <div class="item-legenda">
+        <span class="cor pre-libertadores"></span>
+        Libertadores — Fase preliminar
+    </div>
+
+    <div class="item-legenda">
+        <span class="cor sulamericana"></span>
+        Copa Sul-Americana
+    </div>
+
+    <div class="item-legenda">
+        <span class="cor rebaixamento"></span>
+        Rebaixamento para a Série B
+    </div>
+
+</div>
+
+
+
+        <!-- ========================= -->
+        <!-- ARTILHARIA -->
+        <!-- ========================= -->
+
+        <div id="conteudo-artilharia">
+
+    <div class="tabela-artilharia">
+
+        <table id="tabela-artilharia">
+
+            <thead>
+                <tr>
+                    <th>Ranking</th>
+                      <th></th>
+                    <th>Gols</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for jogador in artilharia %}
+
+                <tr>
+
+                    <td class="ranking-artilharia">
+                        {% if jogador.posicao %}
+        {{ jogador.posicao }}
+    {% endif %}
+</td>
+
+                    <td class="jogador-artilharia">
+
+    <div class="foto-jogador">
+
+    {% if jogador.foto %}
+        <img
+            src="{{ jogador.foto }}"
+            alt="{{ jogador.nome }}"
+        >
+    {% endif %}
+
+        </div>
+
+    <div class="info-jogador">
+
+    <span class="nome-jogador">
+        {{ jogador.nome }}
+    </span>
+
+    <span class="posicao-jogador">
+        {{ jogador.funcao }}
+    </span>
+
+    <span class="time-jogador">
+        {{ jogador.time }}
+    </span>
+
+</div>
+
+</td>
+
+
+                    <td class="gols-artilharia">
+                        {{ jogador.gols }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+        
+
+
+    </div> <!-- fecha tabela-area -->
+
+
+    <!-- ========================= -->
+    <!-- JOGOS -->
+    <!-- ========================= -->
+
+    <div class="jogos-area" id="area-jogos">
+
+        <!-- CONTROLE DA RODADA -->
+
+        <div class="controle-rodada">
+
+            <h2 class="titulo-rodada">
+
+                <span class="numero-rodada">
+                    {{ rodada }}
+                </span>
+
+                <sup>ª</sup>
+
+                RODADA
+
+            </h2>
+
+
+            <div class="botoes-rodada">
+
+                <a href="/voltar">
+                    ← Anterior
+                </a>
+
+
+                <a href="/proxima">
+                    Próxima →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- LISTA DE JOGOS -->
+        <!-- ========================= -->
+
+        {% for jogo in jogos %}
+
+
+        <!-- CARD DO JOGO -->
+
+        <div
+            class="jogo"
+            data-casa="{{ jogo.casa }}"
+            data-fora="{{ jogo.fora }}"
+        >
+
+
+            <!-- DATA E HORÁRIO -->
+
+            <div class="info-jogo">
+
+                <span class="data-jogo">
+                    {{ jogo.data }}
+                </span>
+
+                <span class="horario-jogo">
+                    {{ jogo.horario }}
+                </span>
+
+            </div>
+
+
+            <!-- TIMES E PLACAR -->
+
+            <div class="times-jogo">
+
+
+                <!-- TIME DA CASA -->
+
+                <div class="time-casa">
+
+                    <span>
+                        {{ jogo.casa }}
+                    </span>
+
+                    <img
+                        class="escudo-jogo"
+                        src="{{ escudos[jogo.casa] }}"
+                        alt="{{ jogo.casa }}"
+                    >
+
+                </div>
+
+
+
+<!-- PLACAR REAL -->
+
+<div class="placar">
+
+    {% if jogo.status == "FINISHED" or jogo.status == "IN_PLAY" or jogo.status == "PAUSED" %}
+
+        <span class="placar-real">
+            {{ jogo.golsCasa if jogo.golsCasa is not none else 0 }}
+        </span>
+
+        <span class="vs">×</span>
+
+        <span class="placar-real">
+            {{ jogo.golsFora if jogo.golsFora is not none else 0 }}
+        </span>
+
+    {% else %}
+
+        <span class="placar-futuro">
+            ×
+        </span>
+
+    {% endif %}
+
+</div>
+
+
+
+
+                <!-- TIME FORA -->
+
+                <div class="time-fora">
+
+                    <img
+                        class="escudo-jogo"
+                        src="{{ escudos[jogo.fora] }}"
+                        alt="{{ jogo.fora }}"
+                    >
+
+                    <span>
+                        {{ jogo.fora }}
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            {% if jogo.status == "FINISHED" %}
+
+                <div class="status-finalizado">
+                    FINALIZADO
+                </div>
+
+
+            {% elif jogo.status == "IN_PLAY" or jogo.status == "PAUSED" %}
+
+                <div class="status-ao-vivo">
+
+                    🔴 AO VIVO
+
+                    {% if jogo.minuto %}
+                        • {{ jogo.minuto }}'
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- ESTÁDIO -->
+
+            {% if jogo.estadio %}
+
+                <div class="estadio">
+
+                    <span>
+                        {{ jogo.estadio }}
+                    </span>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+</div>
+
+
+<!-- ========================= -->
+<!-- DADOS DOS ESCUDOS PARA JS -->
 <!-- ========================= -->
 
 <script>
@@ -407,15 +717,15 @@
 
 </script>
 
+
 <!-- ========================= -->
-
 <!-- JAVASCRIPT -->
-
 <!-- ========================= -->
 
 <script
     src="{{ url_for('static', filename='js/script.js') }}"
 ></script>
+
 
 </body>
 
